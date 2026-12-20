@@ -46,7 +46,7 @@ export function CustomersPage() {
         ) : !list.data?.length ? (
           <Empty>No customers yet.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Name</th>
@@ -86,7 +86,7 @@ export function CustomersPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
       {open && <CustomerDetail id={open} onClose={() => setOpen(null)} />}
@@ -220,7 +220,7 @@ function CustomerDetail({ id, onClose }: { id: number; onClose: () => void }) {
             />
           )}
           {tab === 'bills' && (
-            <table className="tbl">
+            <div className="overflow-x-auto"><table className="tbl">
               <tbody>
                 {d.recentSales.map((s: any) => (
                   <tr key={s.id} className="cursor-pointer" onClick={() => setSale(s.id)}>
@@ -233,7 +233,7 @@ function CustomerDetail({ id, onClose }: { id: number; onClose: () => void }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       )}

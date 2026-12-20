@@ -12,7 +12,7 @@ scheduleBackups(db);
 
 const app = createApp(db);
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`GeniusPOS Next is running. Data folder: ${DATA_DIR}`);
+  console.log(`POS server is running. Data folder: ${DATA_DIR}`);
   console.log(`  This PC:        http://localhost:${PORT}`);
   for (const nets of Object.values(os.networkInterfaces())) {
     for (const n of nets ?? []) if (n.family === 'IPv4' && !n.internal) console.log(`  Other counters: http://${n.address}:${PORT}`);

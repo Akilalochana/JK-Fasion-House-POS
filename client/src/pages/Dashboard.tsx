@@ -14,15 +14,15 @@ export function DashboardPage() {
   return (
     <Page>
       <PageHeader title="Dashboard" subtitle="Today at a glance. Updates every minute." />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 @4xl:grid-cols-4">
         <Stat label="Sales today" value={formatMoney(x.today.net)} tone="indigo" sub={`${x.today.bills} bills · avg ${formatMoney(avg)}`} />
         <Stat label="Profit today" value={formatMoney(Math.round(x.today.profit))} tone="green" sub={`${formatQty(x.today.units)} pieces sold`} />
         <Stat label="Customers owe us" value={formatMoney(x.receivable)} tone="amber" />
         <Stat label="We owe suppliers" value={formatMoney(x.payable)} tone="red" />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Sales – last 30 days" className="lg:col-span-2">
+      <div className="mt-4 grid gap-4 @5xl:grid-cols-3">
+        <Card title="Sales – last 30 days" className="@5xl:col-span-2">
           {x.daily.length === 0 ? (
             <Empty>No sales in the last 30 days.</Empty>
           ) : (
@@ -30,7 +30,7 @@ export function DashboardPage() {
               {x.daily.map((r: any) => (
                 <div key={r.day} className="group relative flex flex-1 flex-col items-center justify-end" style={{ height: '100%' }}>
                   <div className="w-full rounded-t bg-indigo-500 group-hover:bg-indigo-700" style={{ height: `${Math.max(2, (r.net / max) * 100)}%` }} />
-                  <div className="pointer-events-none absolute -top-8 z-10 hidden whitespace-nowrap rounded bg-slate-900 px-2 py-1 text-xs text-white group-hover:block">
+                  <div className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded bg-slate-900 px-2 py-1 text-xs text-white group-hover:block">
                     {r.day}: {formatMoney(r.net)} (profit {formatMoney(r.profit)})
                   </div>
                   <div className="mt-1 text-[9px] text-slate-400">{r.day.slice(8)}</div>
@@ -50,8 +50,8 @@ export function DashboardPage() {
             ))}
           </div>
         </Card>
-        <Card title="Best sellers – last 30 days" className="lg:col-span-2">
-          <table className="tbl">
+        <Card title="Best sellers – last 30 days" className="@5xl:col-span-2">
+          <div className="overflow-x-auto"><table className="tbl">
             <tbody>
               {x.top.map((t: any, i: number) => (
                 <tr key={i}>
@@ -62,7 +62,7 @@ export function DashboardPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Card>
         <Card title="Stock">
           <div className="space-y-2 p-4 text-sm">
@@ -83,8 +83,8 @@ export function DashboardPage() {
             <div className="border-t border-slate-100 p-4 text-sm">
               <div className="mb-1 font-semibold text-amber-700">Our cheques due within 7 days</div>
               {x.chequesDue.map((c: any) => (
-                <div key={c.id} className="flex justify-between">
-                  <span>
+                <div key={c.id} className="flex justify-between gap-3">
+                  <span className="min-w-0">
                     {c.cheque_date} · {c.supplier_name} #{c.reference}
                   </span>
                   <span className="tabular-nums">{formatMoney(c.amount)}</span>

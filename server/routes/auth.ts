@@ -33,6 +33,12 @@ export function authRoutes(db: DB) {
     res.json({ token, user: { id: u.id, username: u.username, full_name: u.full_name, role: u.role, counter, must_change_password: u.must_change_password } });
   });
 
+  // Public: shop name/address for the login screen and window title.
+  r.get('/shop', (_req, res) => {
+    const s = getSettings(db);
+    res.json({ name: s.shop_name, address: s.shop_address, phone: s.shop_phone });
+  });
+
   r.use(authMiddleware(db));
 
   r.get('/auth/me', (req, res) => res.json({ user: req.user }));

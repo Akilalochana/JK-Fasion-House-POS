@@ -80,7 +80,7 @@ export function LabelsPage() {
         {!rows.length ? (
           <Empty>Add items above, or open “Print labels” from an item or a GRN.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Item</th>
@@ -111,7 +111,7 @@ export function LabelsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </Page>

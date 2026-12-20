@@ -1,9 +1,9 @@
 {
-  "name": "genius-pos-next",
+  "name": "jk-fashion-pos",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "GeniusPOS Next - point of sale and back office for retail shops",
+  "description": "JK Fashion House POS - point of sale and back office (software by itative.com)",
   "engines": {
     "node": ">=24"
   },

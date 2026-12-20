@@ -131,7 +131,7 @@ function Users() {
       <div className="px-4 pt-3 text-xs text-slate-500">
         <b>Cashier</b>: billing, returns with receipt, customers, own shift. <b>Manager</b>: + items, stock, purchases, suppliers, reports, voids, approvals. <b>Admin</b>: + users, settings, backups, activity log.
       </div>
-      <table className="tbl">
+      <div className="overflow-x-auto"><table className="tbl">
         <thead>
           <tr>
             <th>Name</th>
@@ -150,7 +150,7 @@ function Users() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {editing && <UserForm user={editing} onClose={() => setEditing(null)} />}
     </Card>
   );
@@ -230,7 +230,7 @@ function Categories() {
           Add
         </Button>
       </div>
-      <table className="tbl">
+      <div className="overflow-x-auto"><table className="tbl">
         <tbody>
           {cats.data?.map((c) => (
             <tr key={c.id}>
@@ -243,7 +243,7 @@ function Categories() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </Card>
   );
 }
@@ -292,7 +292,7 @@ function Backups() {
         {!b.data?.files?.length ? (
           <Empty>No backups yet.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <tbody>
               {b.data.files.map((f: any) => (
                 <tr key={f.name}>
@@ -306,7 +306,7 @@ function Backups() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </div>
@@ -344,8 +344,7 @@ function Audit() {
       ) : !a.data?.length ? (
         <Empty>No activity.</Empty>
       ) : (
-        <div className="max-h-[65vh] overflow-y-auto">
-          <table className="tbl">
+        <div className="max-h-[65vh] overflow-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>When</th>

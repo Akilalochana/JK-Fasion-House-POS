@@ -54,8 +54,7 @@ export function PurchasesPage() {
           ) : !list.data?.length ? (
             <Empty>No GRNs yet.</Empty>
           ) : (
-            <div className="max-h-[70vh] overflow-y-auto">
-              <table className="tbl">
+            <div className="max-h-[70vh] overflow-auto"><table className="tbl">
                 <thead>
                   <tr>
                     <th>GRN</th>
@@ -91,7 +90,7 @@ export function PurchasesPage() {
           {!returns.data?.length ? (
             <Empty>No supplier returns.</Empty>
           ) : (
-            <table className="tbl">
+            <div className="overflow-x-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>#</th>
@@ -114,7 +113,7 @@ export function PurchasesPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </Card>
       )}
@@ -210,7 +209,7 @@ function PurchaseForm({ onClose, onSaved }: { onClose: () => void; onSaved: (id:
         </div>
         <ItemPicker onPick={add} showCost placeholder="Scan or search items received (new items: create them in Items & Stock first)" />
         {lines.length > 0 && (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Item</th>
@@ -247,7 +246,7 @@ function PurchaseForm({ onClose, onSaved }: { onClose: () => void; onSaved: (id:
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2 rounded-xl border border-slate-200 p-4">
@@ -353,7 +352,7 @@ function PurchaseDetail({ id, onClose }: { id: number; onClose: () => void }) {
             {d.date} · supplier invoice {d.supplier_invoice_no ?? '-'} · by {d.user_name}
             {d.status === 'void' && <Badge color="red">VOID: {d.void_reason}</Badge>}
           </div>
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Item</th>
@@ -374,7 +373,7 @@ function PurchaseDetail({ id, onClose }: { id: number; onClose: () => void }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <div className="ml-auto w-64 space-y-1 text-sm">
             <div className="flex justify-between">
               <span>Subtotal</span>
@@ -442,7 +441,7 @@ function SupplierReturnForm({ onClose }: { onClose: () => void }) {
         </Field>
         <ItemPicker onPick={(v) => setLines((ls) => (ls.some((l) => l.v.id === v.id) ? ls : [...ls, { v, qty: 1, unitCost: v.cost_price }]))} showCost />
         {lines.length > 0 && (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <tbody>
               {lines.map((l, i) => (
                 <tr key={l.v.id}>
@@ -457,7 +456,7 @@ function SupplierReturnForm({ onClose }: { onClose: () => void }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <Field label="Note / reason">
           <Input value={note} onChange={(e) => setNote(e.target.value)} />

@@ -58,8 +58,7 @@ export function SalesPage() {
         ) : !list.data?.length ? (
           <Empty>No bills found.</Empty>
         ) : (
-          <div className="max-h-[70vh] overflow-y-auto">
-            <table className="tbl">
+          <div className="max-h-[70vh] overflow-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>Bill</th>
@@ -165,7 +164,7 @@ export function SaleDetail({ id, onClose }: { id: number; onClose: () => void })
               VOID by {s.voided_by_name} on {s.voided_at}: {s.void_reason}
             </div>
           )}
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Item</th>
@@ -195,7 +194,7 @@ export function SaleDetail({ id, onClose }: { id: number; onClose: () => void })
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <div className="ml-auto w-72 space-y-1 text-sm">
             {s.bill_discount > 0 && <Line l="Bill discount" v={-s.bill_discount} />}
             <Line l="Total" v={s.total} bold />

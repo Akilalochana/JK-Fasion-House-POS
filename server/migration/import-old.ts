@@ -1,4 +1,4 @@
-// Imports data from the old GeniusPOS (MySQL dump file) into the new database.
+// Imports data from the old POS system (MySQL dump file) into the new database.
 //
 //   npm run migrate-old -- "C:\path\to\jk_fashion_house 20260304 1117.sql"
 //

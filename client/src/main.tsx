@@ -12,6 +12,7 @@ import { SalesPage } from './pages/Sales.tsx';
 import { ShiftPage } from './pages/Shift.tsx';
 import { CustomersPage } from './pages/Customers.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
+import { AnalyticsPage } from './pages/Analytics.tsx';
 import { ProductsPage } from './pages/Products.tsx';
 import { LabelsPage } from './pages/Labels.tsx';
 import { PurchasesPage } from './pages/Purchases.tsx';
@@ -48,6 +49,7 @@ function App() {
         <Route path="/customers" element={<CustomersPage />} />
         <Route path="/password" element={<ChangePasswordPage />} />
         <Route path="/dashboard" element={<Guard min="manager"><DashboardPage /></Guard>} />
+        <Route path="/analytics" element={<Guard min="manager"><AnalyticsPage /></Guard>} />
         <Route path="/products" element={<Guard min="manager"><ProductsPage /></Guard>} />
         <Route path="/labels" element={<Guard min="manager"><LabelsPage /></Guard>} />
         <Route path="/purchases" element={<Guard min="manager"><PurchasesPage /></Guard>} />

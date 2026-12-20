@@ -74,6 +74,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export const useAuth = () => useContext(Ctx);
 
+/** Shop name/address (public, also works on the login screen). Keeps the window title in sync. */
+export function useShop() {
+  const q = useQuery({ queryKey: ['shop'], queryFn: () => api.get<{ name: string; address: string; phone: string }>('/shop'), staleTime: 60_000 });
+  useEffect(() => {
+    if (q.data?.name) document.title = q.data.name;
+  }, [q.data?.name]);
+  return q.data;
+}
+
 export function useSettings() {
   return useQuery({ queryKey: ['settings'], queryFn: () => api.get<Record<string, string>>('/settings'), staleTime: 60_000 });
 }

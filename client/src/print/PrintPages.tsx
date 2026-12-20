@@ -27,7 +27,7 @@ function PageStyle({ css }: { css: string }) {
 const RECEIPT_CSS = `
 @page { size: 80mm auto; margin: 0; }
 html, body, #root { background: white !important; height: auto; }
-.receipt { width: 72mm; margin: 0 auto; padding: 3mm 0 6mm; font-family: 'Segoe UI', 'Iskoola Pota', Arial, sans-serif; font-size: 11px; color: #000; }
+.receipt { width: 72mm; margin: 0 auto; padding: 3mm 0 6mm; font-family: 'SF Mono', Consolas, 'Courier New', 'Iskoola Pota', 'Noto Sans Sinhala', monospace; font-size: 11px; color: #000; }
 .receipt .c { text-align: center; }
 .receipt .r { text-align: right; }
 .receipt hr { border: 0; border-top: 1px dashed #000; margin: 4px 0; }
@@ -35,13 +35,17 @@ html, body, #root { background: white !important; height: auto; }
 .receipt td { padding: 1px 0; vertical-align: top; }
 .receipt .big { font-size: 15px; font-weight: 700; }
 .receipt .shop { font-size: 16px; font-weight: 700; }
+.receipt .credit { text-align: center; font-size: 7px; font-weight: 400; margin-top: 6px; }
 `;
 
 function Receipt({ children }: { children: ReactNode }) {
   return (
     <>
       <PageStyle css={RECEIPT_CSS} />
-      <div className="receipt">{children}</div>
+      <div className="receipt">
+        {children}
+        <div className="credit">Software by itative.com</div>
+      </div>
     </>
   );
 }
@@ -371,7 +375,7 @@ export function PrintLabels() {
       <>
         <PageStyle
           css={`@page { size: 50mm 30mm; margin: 0; } html,body,#root{background:white!important;height:auto}
-          .lbl{width:50mm;height:30mm;box-sizing:border-box;padding:1.5mm;text-align:center;overflow:hidden;page-break-after:always;font-family:Arial,sans-serif}
+          .lbl{width:50mm;height:30mm;box-sizing:border-box;padding:1.5mm;text-align:center;overflow:hidden;page-break-after:always;font-family:'SF Mono', Consolas, 'Courier New', 'Iskoola Pota', 'Noto Sans Sinhala', monospace}
           .lbl-shop{font-size:8px;font-weight:700}.lbl-name{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl-price{font-size:11px;font-weight:700}
           .lbl svg{max-width:100%}`}
         />
@@ -384,7 +388,7 @@ export function PrintLabels() {
       <PageStyle
         css={`@page { size: A4; margin: 8mm; } html,body,#root{background:white!important;height:auto}
         .sheet{display:grid;grid-template-columns:repeat(${cols},1fr);grid-auto-rows:calc((297mm - 16mm) / ${rows});}
-        .lbl{box-sizing:border-box;padding:1.5mm;text-align:center;overflow:hidden;border:0.2mm dashed #ccc;font-family:Arial,sans-serif;break-inside:avoid}
+        .lbl{box-sizing:border-box;padding:1.5mm;text-align:center;overflow:hidden;border:0.2mm dashed #ccc;font-family:'SF Mono', Consolas, 'Courier New', 'Iskoola Pota', 'Noto Sans Sinhala', monospace;break-inside:avoid}
         .lbl-shop{font-size:8px;font-weight:700}.lbl-name{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl-price{font-size:11px;font-weight:700}
         .lbl svg{max-width:100%;height:auto}`}
       />

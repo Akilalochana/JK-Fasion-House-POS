@@ -19,7 +19,7 @@ export function openDb(file = path.join(DATA_DIR, 'pos.db')): DB {
 }
 
 const DEFAULT_SETTINGS: Record<string, string> = {
-  shop_name: 'My Shop',
+  shop_name: 'JK Fashion House',
   shop_address: '',
   shop_phone: '',
   receipt_footer: 'Thank you! Come again.',

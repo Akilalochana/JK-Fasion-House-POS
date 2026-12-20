@@ -114,6 +114,113 @@ export function reportRoutes(db: DB) {
     res.json({ rows, totals, byMethod, voids });
   });
 
+  // Everything the Analytics (charts) page needs for one period, plus the same figures for the period before it.
+  r.get('/reports/analytics', (req, res) => {
+    const q = parse(range.extend({ bucket: z.enum(['day', 'week', 'month']).default('day') }), req.query);
+    const DAY = 86_400_000;
+    const toMs = (d: string) => Date.parse(d + 'T00:00:00Z');
+    const fromMs = (n: number) => new Date(n).toISOString().slice(0, 10);
+    if (toMs(q.to) < toMs(q.from)) [q.from, q.to] = [q.to, q.from];
+    const len = Math.round((toMs(q.to) - toMs(q.from)) / DAY) + 1;
+    const prevTo = fromMs(toMs(q.from) - DAY);
+    const prevFrom = fromMs(toMs(q.from) - len * DAY);
+
+    const totalsFor = (from: string, to: string) => {
+      const a = get(
+        db,
+        `${LINES_CTE} SELECT ROUND(COALESCE(SUM(net), 0)) AS net, ROUND(COALESCE(SUM(net - cost), 0)) AS profit,
+                COALESCE(SUM(CASE WHEN qty > 0 THEN qty ELSE 0 END), 0) AS units, COUNT(DISTINCT sale_id) AS bills FROM li`,
+        from, to,
+      )!;
+      const b = get(
+        db,
+        `SELECT COALESCE(SUM(line_discount + bill_discount), 0) AS discounts, COALESCE(SUM(CASE WHEN total < 0 THEN -total ELSE 0 END), 0) AS refunds
+           FROM sales WHERE status = 'completed' AND at >= ? AND at < date(?, '+1 day')`,
+        from, to,
+      )!;
+      const e = get(db, "SELECT COALESCE(SUM(amount), 0) AS expenses FROM expenses WHERE status = 'ok' AND date >= ? AND date <= ?", from, to)!;
+      return { ...a, ...b, ...e };
+    };
+
+    // Sales over time, with empty buckets filled in so gaps show as zero.
+    const bucketSql = { day: 'substr(at, 1, 10)', week: "date(substr(at, 1, 10), 'weekday 0', '-6 days')", month: 'substr(at, 1, 7)' }[q.bucket];
+    const got = new Map(
+      all(db, `${LINES_CTE} SELECT ${bucketSql} AS k, ROUND(SUM(net)) AS net, ROUND(SUM(net - cost)) AS profit, COUNT(DISTINCT sale_id) AS bills FROM li GROUP BY k`, q.from, q.to).map(
+        (r) => [r.k as string, r],
+      ),
+    );
+    const keys: string[] = [];
+    if (q.bucket === 'month') {
+      for (let y = +q.from.slice(0, 4), m = +q.from.slice(5, 7); `${y}-${String(m).padStart(2, '0')}` <= q.to.slice(0, 7); m === 12 ? (y++, (m = 1)) : m++)
+        keys.push(`${y}-${String(m).padStart(2, '0')}`);
+    } else {
+      let t = toMs(q.from);
+      if (q.bucket === 'week') t -= ((new Date(t).getUTCDay() + 6) % 7) * DAY; // back to Monday
+      for (; t <= toMs(q.to); t += (q.bucket === 'week' ? 7 : 1) * DAY) keys.push(fromMs(t));
+    }
+    const trend = keys.slice(-400).map((k) => ({ key: k, net: got.get(k)?.net ?? 0, profit: got.get(k)?.profit ?? 0, bills: got.get(k)?.bills ?? 0 }));
+
+    // Busy times: bills by weekday x hour.
+    const heat = all(
+      db,
+      `SELECT CAST(strftime('%w', at) AS INTEGER) AS wd, CAST(substr(at, 12, 2) AS INTEGER) AS h, COUNT(*) AS bills, SUM(total) AS net
+         FROM sales WHERE status = 'completed' AND total > 0 AND at >= ? AND at < date(?, '+1 day') GROUP BY wd, h`,
+      q.from, q.to,
+    );
+
+    const groupBy = (key: string, label: string, order = 'net DESC', limit = 50) =>
+      all(
+        db,
+        `${LINES_CTE}
+         SELECT ${label} AS label, ROUND(SUM(li.net)) AS net, ROUND(SUM(li.net - li.cost)) AS profit,
+                SUM(CASE WHEN li.qty > 0 THEN li.qty ELSE 0 END) AS qty
+           FROM li JOIN variants v ON v.id = li.variant_id JOIN products p ON p.id = v.product_id
+           LEFT JOIN categories c ON c.id = p.category_id LEFT JOIN users u ON u.id = li.user_id
+          GROUP BY ${key} ORDER BY ${order} LIMIT ${limit}`,
+        q.from, q.to,
+      );
+
+    const bands = all(
+      db,
+      `SELECT CASE WHEN total < 100000 THEN 0 WHEN total < 200000 THEN 1 WHEN total < 300000 THEN 2 WHEN total < 500000 THEN 3
+                   WHEN total < 1000000 THEN 4 ELSE 5 END AS band, COUNT(*) AS bills, SUM(total) AS net
+         FROM sales WHERE status = 'completed' AND total > 0 AND at >= ? AND at < date(?, '+1 day') GROUP BY band ORDER BY band`,
+      q.from, q.to,
+    );
+
+    // This year vs last year, month by month (year of the end date).
+    const year = +q.to.slice(0, 4);
+    const yearly = all(
+      db,
+      `SELECT substr(at, 1, 4) AS y, CAST(substr(at, 6, 2) AS INTEGER) AS m, SUM(total) AS net
+         FROM sales WHERE status = 'completed' AND at >= ? AND at < ? GROUP BY y, m`,
+      `${year - 1}-01-01`, `${year + 1}-01-01`,
+    );
+
+    res.json({
+      from: q.from, to: q.to, prevFrom, prevTo, bucket: q.bucket, year,
+      totals: totalsFor(q.from, q.to),
+      prev: totalsFor(prevFrom, prevTo),
+      trend,
+      heat,
+      byMethod: all(
+        db,
+        `SELECT p.method, SUM(p.amount) AS amount FROM payments p JOIN sales s ON s.id = p.sale_id
+          WHERE s.status = 'completed' AND s.at >= ? AND s.at < date(?, '+1 day') GROUP BY p.method HAVING SUM(p.amount) > 0`,
+        q.from, q.to,
+      ),
+      topItems: groupBy('v.product_id', "p.name || ' #' || p.id", 'net DESC', 10),
+      byCategory: groupBy('p.category_id', "COALESCE(c.name, '(no category)')"),
+      bySize: groupBy("COALESCE(v.size, '')", "COALESCE(NULLIF(v.size, ''), '(no size)')", 'qty DESC', 12),
+      byCashier: groupBy('li.user_id', "COALESCE(u.full_name, u.username, '?')"),
+      expenses: all(db, "SELECT category AS label, SUM(amount) AS amount FROM expenses WHERE status = 'ok' AND date >= ? AND date <= ? GROUP BY category ORDER BY amount DESC", q.from, q.to),
+      bands,
+      yearly,
+      lastSale: get(db, "SELECT MAX(at) AS at FROM sales WHERE status = 'completed'")!.at,
+      firstSale: get(db, "SELECT MIN(at) AS at FROM sales WHERE status = 'completed'")!.at,
+    });
+  });
+
   r.get('/reports/stock', (req, res) => {
     const q = parse(
       z.object({

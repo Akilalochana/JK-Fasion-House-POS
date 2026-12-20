@@ -1,4 +1,6 @@
-# GeniusPOS Next
+# JK Fashion House POS
+
+Software by **itative.com**.
 
 A point-of-sale and back-office system for a retail (fashion) shop. It replaces the old Java `genius_pos.exe`.
 It runs on the shop PC and is used in a browser. Other billing counters and phones on the shop Wi-Fi can connect to the same PC. It works without internet.
@@ -6,7 +8,7 @@ It runs on the shop PC and is used in a browser. Other billing counters and phon
 ## 1. Install (shop's main PC)
 
 1. Install **Node.js 24 or newer** from https://nodejs.org (LTS, Windows installer).
-2. Copy this `new-pos` folder to the PC, for example `C:\GeniusPOS`.
+2. Copy this `new-pos` folder to the PC, for example `C:\JKFashionPOS`.
 3. Double-click **`start-pos.bat`**. The first run installs and builds itself (this needs internet once).
 4. Log in as **admin / admin123**. You must set a new password straight away.
 5. In **Settings**:
@@ -14,7 +16,7 @@ It runs on the shop PC and is used in a browser. Other billing counters and phon
    - Create a user for each cashier and manager.
    - Set the backup folder to a USB drive or a Google Drive / OneDrive folder.
 
-To start GeniusPOS automatically when the PC turns on, put a shortcut to `start-pos.bat` in the `shell:startup` folder.
+To start the POS automatically when the PC turns on, put a shortcut to `start-pos.bat` in the `shell:startup` folder.
 
 **Other counters:**
 1. Edit `open-counter.bat` and set the main PC's address. The server prints this address when it starts, e.g. `http://192.168.1.10:3080`.

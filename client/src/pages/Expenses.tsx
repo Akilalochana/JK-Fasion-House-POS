@@ -49,7 +49,7 @@ export function ExpensesPage() {
         ) : !list.data?.length ? (
           <Empty>No expenses in this period.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Date</th>
@@ -85,7 +85,7 @@ export function ExpensesPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
       {adding && <ExpenseForm onClose={() => setAdding(false)} />}

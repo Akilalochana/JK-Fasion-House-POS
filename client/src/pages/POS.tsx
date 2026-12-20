@@ -184,16 +184,16 @@ export function PosPage() {
   }
 
   return (
-    <div className="flex h-full gap-4 p-4">
+    <div className="flex min-h-full flex-col gap-3 p-3 @4xl:h-full @4xl:flex-row @4xl:gap-4 @4xl:p-4">
       {/* ------------- left: items ------------- */}
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="flex min-h-[55vh] min-w-0 flex-1 flex-col gap-3 @4xl:min-h-0">
         <div className="flex gap-2">
           <ItemPicker ref={picker} onPick={addVariant} onError={(m) => toast('error', m)} className="flex-1" />
           <Button variant="secondary" size="lg" onClick={() => setModal('help')} title="Keyboard shortcuts (F1)">
             <Keyboard className="h-5 w-5" />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex-1 overflow-auto rounded-xl border border-slate-200 bg-white shadow-sm">
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-2 p-10 text-center text-slate-400">
               <div className="text-5xl">🛍️</div>
@@ -204,19 +204,19 @@ export function PosPage() {
             <table className="tbl">
               <thead>
                 <tr>
-                  <th className="w-8">#</th>
+                  <th className="hidden w-8 @5xl:table-cell">#</th>
                   <th>Item</th>
                   <th className="w-28 text-right">Qty</th>
-                  <th className="w-32 text-right">Price</th>
-                  <th className="w-32 text-right">Discount</th>
-                  <th className="w-32 text-right">Amount</th>
+                  <th className="w-24 text-right @6xl:w-32">Price</th>
+                  <th className="w-24 text-right @6xl:w-32">Discount</th>
+                  <th className="w-28 text-right @6xl:w-32">Amount</th>
                   <th className="w-10" />
                 </tr>
               </thead>
               <tbody>
                 {lines.map((l, i) => (
                   <tr key={l.key} onClick={() => setSelected(l.key)} className={cx(selected === l.key && 'bg-indigo-50', l.qty < 0 && 'bg-rose-50/60')}>
-                    <td className="text-slate-400">{i + 1}</td>
+                    <td className="hidden text-slate-400 @5xl:table-cell">{i + 1}</td>
                     <td>
                       <div className="font-medium">
                         {l.variant.name}
@@ -269,7 +269,7 @@ export function PosPage() {
       </div>
 
       {/* ------------- right: totals & actions ------------- */}
-      <div className="flex w-80 shrink-0 flex-col gap-3">
+      <div className="@container flex w-full shrink-0 flex-col gap-3 @4xl:w-72 @6xl:w-80">
         <button
           onClick={() => setModal('customer')}
           className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm hover:border-indigo-300"
@@ -306,33 +306,33 @@ export function PosPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
           <Row label={`Items (${formatQty(units)} pcs)`} value={formatMoney(subtotal + lines.reduce((a, l) => a + l.discount, 0))} />
           {lines.some((l) => l.discount) && <Row label="Item discounts" value={`- ${formatMoney(lines.reduce((a, l) => a + l.discount, 0))}`} />}
-          <button className="flex w-full items-center justify-between py-1 text-sm text-indigo-700 hover:underline" onClick={() => lines.length && setModal('discount')}>
-            <span className="flex items-center gap-1">
+          <button className="flex w-full items-center justify-between gap-3 py-1 text-left text-sm text-indigo-700 hover:underline" onClick={() => lines.length && setModal('discount')}>
+            <span className="flex min-w-0 items-center gap-1">
               <Percent className="h-3.5 w-3.5" /> Bill discount {billDisc.mode === 'pct' && billDisc.value ? `(${billDisc.value}%)` : ''} · F9
             </span>
-            <span className="tabular-nums">- {formatMoney(billDiscount)}</span>
+            <span className="shrink-0 tabular-nums">- {formatMoney(billDiscount)}</span>
           </button>
           <div className="mt-2 border-t border-dashed border-slate-200 pt-3">
             <div className="text-xs font-semibold uppercase text-slate-500">{total < 0 ? 'Refund to customer' : 'Total'}</div>
-            <div className={cx('text-4xl font-bold tabular-nums', total < 0 ? 'text-rose-600' : 'text-slate-900')}>{formatMoney(Math.abs(total))}</div>
+            <div className={cx('break-all text-3xl font-bold tabular-nums @[19rem]:text-4xl', total < 0 ? 'text-rose-600' : 'text-slate-900')}>{formatMoney(Math.abs(total))}</div>
           </div>
         </div>
 
-        <Button size="lg" variant="success" className="h-16 text-xl" disabled={!lines.length} onClick={() => setModal('pay')}>
+        <Button size="lg" variant="success" className="h-14 text-lg @[19rem]:h-16 @[19rem]:text-xl" disabled={!lines.length} onClick={() => setModal('pay')}>
           <Banknote className="h-6 w-6" /> {total < 0 ? 'Refund' : 'Pay'} · F12
         </Button>
 
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="secondary" onClick={holdBill} disabled={!lines.length}>
+          <Button variant="secondary" className="px-2" onClick={holdBill} disabled={!lines.length}>
             <PauseCircle className="h-4 w-4" /> Hold · F6
           </Button>
-          <Button variant="secondary" onClick={() => setModal('recall')}>
+          <Button variant="secondary" className="px-2" onClick={() => setModal('recall')}>
             <PlayCircle className="h-4 w-4" /> Recall · F7 {held.data?.length ? <Badge color="amber">{held.data.length}</Badge> : null}
           </Button>
-          <Button variant="secondary" onClick={() => setModal('return')}>
+          <Button variant="secondary" className="px-2" onClick={() => setModal('return')}>
             <Undo2 className="h-4 w-4" /> Return · F8
           </Button>
-          <Button variant="secondary" onClick={() => lines.length && confirm('Clear the whole bill?') && clearBill()} disabled={!lines.length}>
+          <Button variant="secondary" className="px-2" onClick={() => lines.length && confirm('Clear the whole bill?') && clearBill()} disabled={!lines.length}>
             <Trash2 className="h-4 w-4" /> Clear
           </Button>
         </div>
@@ -434,9 +434,9 @@ export function PosPage() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between py-1 text-sm">
-      <span className="text-slate-500">{label}</span>
-      <span className="tabular-nums">{value}</span>
+    <div className="flex justify-between gap-3 py-1 text-sm">
+      <span className="min-w-0 text-slate-500">{label}</span>
+      <span className="shrink-0 tabular-nums">{value}</span>
     </div>
   );
 }
@@ -690,7 +690,7 @@ function ReturnModal({
               <div className="mb-2 text-sm text-slate-600">
                 Bill <b>{sale.invoice_no}</b> · {sale.at} · {sale.customer_name ?? 'Walk-in'} · total {formatMoney(sale.total)}
               </div>
-              <table className="tbl">
+              <div className="overflow-x-auto"><table className="tbl">
                 <thead>
                   <tr>
                     <th>Item</th>
@@ -724,7 +724,7 @@ function ReturnModal({
                       );
                     })}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           )}
           <button className="text-sm text-indigo-700 hover:underline" onClick={() => setNoReceipt(true)}>
@@ -1006,7 +1006,7 @@ function HelpModal({ onClose }: { onClose: () => void }) {
   ];
   return (
     <Modal open onClose={onClose} title="Keyboard shortcuts" size="sm">
-      <table className="tbl">
+      <div className="overflow-x-auto"><table className="tbl">
         <tbody>
           {keys.map(([k, v]) => (
             <tr key={k}>
@@ -1017,7 +1017,7 @@ function HelpModal({ onClose }: { onClose: () => void }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </Modal>
   );
 }

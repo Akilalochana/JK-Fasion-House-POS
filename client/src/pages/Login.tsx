@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogIn, KeyRound } from 'lucide-react';
-import { useAuth } from '../lib/auth.tsx';
+import { useAuth, useShop } from '../lib/auth.tsx';
 import { api, errMsg } from '../lib/api.ts';
 import { Button, ErrorBox, Field, Input, useToast } from '../components/ui.tsx';
 
@@ -9,6 +9,7 @@ const COUNTER_KEY = 'pos_counter';
 
 export function LoginPage() {
   const { login } = useAuth();
+  const shop = useShop();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [counter, setCounter] = useState(localStorage.getItem(COUNTER_KEY) ?? 'Counter 1');
@@ -34,9 +35,10 @@ export function LoginPage() {
     <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow-2xl">
         <div className="text-center">
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-2xl font-bold text-white">G</div>
-          <h1 className="text-2xl font-bold">GeniusPOS</h1>
-          <p className="text-sm text-slate-500">Sign in to start</p>
+          <h1 className="text-2xl font-bold">{shop?.name ?? ' '}</h1>
+          {shop?.address && <p className="mt-1 text-sm text-slate-500">{shop.address}</p>}
+          {shop?.phone && <p className="text-sm text-slate-500">{shop.phone}</p>}
+          <p className="mt-3 text-sm text-slate-400">Sign in to start</p>
         </div>
         {error && <ErrorBox error={error} />}
         <Field label="Username">

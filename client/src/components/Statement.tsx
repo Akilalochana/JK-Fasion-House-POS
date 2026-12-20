@@ -5,8 +5,7 @@ import { Button, Checkbox, ErrorBox, Field, Input, MoneyInput, Select, cx } from
 export function StatementTable({ rows, debitLabel, creditLabel }: { rows: any[]; debitLabel: string; creditLabel: string }) {
   if (!rows.length) return <p className="p-4 text-sm text-slate-500">No transactions on account.</p>;
   return (
-    <div className="max-h-96 overflow-y-auto">
-      <table className="tbl">
+    <div className="max-h-96 overflow-auto"><table className="tbl">
         <thead>
           <tr>
             <th>Date</th>

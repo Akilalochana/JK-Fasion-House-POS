@@ -140,9 +140,9 @@ export function Card({ children, className, title, actions }: { children: ReactN
   return (
     <div className={cx('rounded-xl border border-slate-200 bg-white shadow-sm', className)}>
       {(title || actions) && (
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-          <h3 className="font-semibold text-slate-700">{title}</h3>
-          <div className="flex items-center gap-2">{actions}</div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+          <h3 className="min-w-0 font-semibold text-slate-700">{title}</h3>
+          <div className="flex flex-wrap items-center gap-2">{actions}</div>
         </div>
       )}
       {children}
@@ -204,9 +204,11 @@ export function ErrorBox({ error }: { error: unknown }) {
 export function Stat({ label, value, sub, tone = 'slate' }: { label: string; value: ReactNode; sub?: ReactNode; tone?: 'slate' | 'green' | 'red' | 'indigo' | 'amber' }) {
   const t = { slate: 'text-slate-800', green: 'text-emerald-700', red: 'text-rose-700', indigo: 'text-indigo-700', amber: 'text-amber-700' }[tone];
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={cx('mt-1 text-2xl font-bold tabular-nums', t)}>{value}</div>
+    <div className="@container min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm @[12rem]:p-4">
+      <div className="truncate text-xs font-semibold uppercase tracking-wide text-slate-500" title={label}>
+        {label}
+      </div>
+      <div className={cx('mt-1 break-words text-lg leading-tight font-bold tabular-nums @[10rem]:text-xl @[13rem]:text-2xl', t)}>{value}</div>
       {sub && <div className="mt-1 text-xs text-slate-500">{sub}</div>}
     </div>
   );
@@ -243,15 +245,15 @@ export function Modal({
   const w = { sm: 'max-w-md', md: 'max-w-xl', lg: 'max-w-3xl', xl: 'max-w-6xl' }[size];
   return (
     <div className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-[6vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={cx('w-full rounded-2xl bg-white shadow-2xl', w)}>
+      <div className={cx('w-full min-w-0 rounded-2xl bg-white shadow-2xl', w)}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-          <h2 className="text-lg font-semibold">{title}</h2>
+          <h2 className="min-w-0 text-lg font-semibold">{title}</h2>
           <button className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" onClick={onClose} aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="max-h-[75vh] overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</div>}
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</div>}
       </div>
     </div>
   );

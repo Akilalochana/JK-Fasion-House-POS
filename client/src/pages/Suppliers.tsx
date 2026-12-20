@@ -41,8 +41,7 @@ export function SuppliersPage() {
         ) : !list.data?.length ? (
           <Empty>No suppliers yet.</Empty>
         ) : (
-          <div className="max-h-[70vh] overflow-y-auto">
-            <table className="tbl">
+          <div className="max-h-[70vh] overflow-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>Name</th>

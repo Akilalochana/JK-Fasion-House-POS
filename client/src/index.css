@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Segoe UI", "Iskoola Pota", "Noto Sans Sinhala", system-ui, sans-serif;
+  /* Shop font (Sinhala letters fall back to Iskoola Pota / Noto Sans Sinhala) */
+  --font-sans: 'SF Mono', Consolas, 'Courier New', 'Iskoola Pota', 'Noto Sans Sinhala', monospace;
+  --font-mono: 'SF Mono', Consolas, 'Courier New', 'Iskoola Pota', 'Noto Sans Sinhala', monospace;
 }
 
 html, body, #root { height: 100%; }

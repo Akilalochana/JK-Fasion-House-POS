@@ -63,8 +63,7 @@ export function ProductsPage() {
         ) : !list.data?.rows.length ? (
           <Empty>No items found.</Empty>
         ) : (
-          <div className="max-h-[70vh] overflow-y-auto">
-            <table className="tbl">
+          <div className="max-h-[70vh] overflow-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>Item</th>
@@ -315,7 +314,7 @@ function ProductForm({ id, onClose }: { id: number | null; onClose: () => void }
           </div>
 
           <div className="overflow-x-auto">
-            <table className="tbl">
+            <div className="overflow-x-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>Size</th>
@@ -381,7 +380,7 @@ function ProductForm({ id, onClose }: { id: number | null; onClose: () => void }
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="flex items-center justify-between">
             <Button variant="secondary" size="sm" onClick={() => set({ variants: [...f.variants, blankVariant(f.variants[f.variants.length - 1])] })}>
@@ -417,7 +416,7 @@ export function MovementsModal({ variantId, title, onClose }: { variantId: numbe
       ) : !m.data?.length ? (
         <Empty>No stock movements yet.</Empty>
       ) : (
-        <table className="tbl">
+        <div className="overflow-x-auto"><table className="tbl">
           <thead>
             <tr>
               <th>Date</th>
@@ -446,7 +445,7 @@ export function MovementsModal({ variantId, title, onClose }: { variantId: numbe
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </Modal>
   );
@@ -504,7 +503,7 @@ function StockCountModal({ onClose }: { onClose: () => void }) {
           <Input value={reason} onChange={(e) => setReason(e.target.value)} />
         </Field>
         {rows.length > 0 && (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Item</th>
@@ -533,7 +532,7 @@ function StockCountModal({ onClose }: { onClose: () => void }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </Modal>

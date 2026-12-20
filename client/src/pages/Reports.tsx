@@ -109,7 +109,7 @@ function SalesReport({ from, to }: { from: string; to: string }) {
   const sum = (k: string) => rows.reduce((a: number, x: any) => a + (x[k] ?? 0), 0);
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-3 @5xl:grid-cols-5">
         <Stat label="Net sales" value={formatMoney(totals.net)} tone="indigo" sub={`${totals.bills} bills`} />
         <Stat label="Gross profit" value={formatMoney(sum('profit'))} tone="green" sub={sum('net') ? `${((sum('profit') / sum('net')) * 100).toFixed(1)}% margin` : ''} />
         <Stat label="Discounts" value={formatMoney(totals.discounts)} />
@@ -151,7 +151,7 @@ function SalesReport({ from, to }: { from: string; to: string }) {
         {!rows.length ? (
           <Empty>No sales in this period.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>{GROUPS.find((g) => g[0] === groupBy)?.[1]}</th>
@@ -188,7 +188,7 @@ function SalesReport({ from, to }: { from: string; to: string }) {
                 <td />
               </tr>
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </div>
@@ -200,9 +200,9 @@ function ProfitLoss({ from, to }: { from: string; to: string }) {
   if (r.isLoading || !r.data) return <Spinner />;
   const d = r.data;
   const line = (l: ReactNode, v: number, bold?: boolean, indent?: boolean) => (
-    <div className={cx('flex justify-between py-1', bold && 'border-t border-slate-200 font-bold', indent && 'pl-6 text-slate-600')}>
-      <span>{l}</span>
-      <span className={cx('tabular-nums', v < 0 && 'text-rose-600')}>{formatMoney(v)}</span>
+    <div className={cx('flex justify-between gap-4 py-1', bold && 'border-t border-slate-200 font-bold', indent && 'pl-6 text-slate-600')}>
+      <span className="min-w-0">{l}</span>
+      <span className={cx('shrink-0 tabular-nums', v < 0 && 'text-rose-600')}>{formatMoney(v)}</span>
     </div>
   );
   return (
@@ -263,12 +263,12 @@ function StockReport() {
         <Spinner />
       ) : (
         <>
-          <div className="grid grid-cols-3 gap-3 p-4">
+          <div className="grid grid-cols-1 gap-3 p-4 @2xl:grid-cols-3">
             <Stat label="Pieces in stock" value={formatQty(r.data.totals.qty)} />
             <Stat label="Value at cost" value={formatMoney(r.data.totals.cost)} tone="indigo" />
             <Stat label="Value at selling price" value={formatMoney(r.data.totals.retail)} tone="green" />
           </div>
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>SKU</th>
@@ -299,7 +299,7 @@ function StockReport() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
     </Card>
@@ -332,7 +332,7 @@ function SlowMoving() {
       ) : !r.data?.length ? (
         <Empty>Nothing slow-moving. 🎉</Empty>
       ) : (
-        <table className="tbl">
+        <div className="overflow-x-auto"><table className="tbl">
           <thead>
             <tr>
               <th>SKU</th>
@@ -357,7 +357,7 @@ function SlowMoving() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </Card>
   );
@@ -380,7 +380,7 @@ function SimpleList({ url, title, cols }: { url: string; title: string; cols: [s
       ) : !r.data?.length ? (
         <Empty>Nothing outstanding.</Empty>
       ) : (
-        <table className="tbl">
+        <div className="overflow-x-auto"><table className="tbl">
           <thead>
             <tr>
               {cols.map(([k, l, t]) => (
@@ -401,7 +401,7 @@ function SimpleList({ url, title, cols }: { url: string; title: string; cols: [s
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </Card>
   );
@@ -441,7 +441,7 @@ function Cheques() {
         {!r.data.issued.length ? (
           <Empty>No cheques.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Cheque date</th>
@@ -479,14 +479,14 @@ function Cheques() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
       <Card title="Cheques received from customers">
         {!r.data.received.length ? (
           <Empty>No customer cheques.</Empty>
         ) : (
-          <table className="tbl">
+          <div className="overflow-x-auto"><table className="tbl">
             <thead>
               <tr>
                 <th>Cheque date</th>
@@ -507,7 +507,7 @@ function Cheques() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
     </div>
@@ -538,7 +538,7 @@ function PurchasesReport({ from, to }: { from: string; to: string }) {
       ) : !r.data?.length ? (
         <Empty>No purchases in this period.</Empty>
       ) : (
-        <table className="tbl">
+        <div className="overflow-x-auto"><table className="tbl">
           <thead>
             <tr>
               <th>{groupBy}</th>
@@ -557,7 +557,7 @@ function PurchasesReport({ from, to }: { from: string; to: string }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </Card>
   );

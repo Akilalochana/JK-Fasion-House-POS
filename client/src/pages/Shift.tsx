@@ -76,18 +76,19 @@ export function ShiftPage() {
           </Button>
         </Card>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="min-w-0 space-y-4">
+            <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
               <Stat label="Bills" value={z.sales.bills} />
               <Stat label="Net sales" value={formatMoney(z.sales.net_sales)} tone="indigo" />
               <Stat label="Refunds" value={formatMoney(z.sales.refunds)} />
               <Stat label="Expected cash" value={formatMoney(z.expectedCash)} tone="green" />
             </div>
             <Card title="Shift details" actions={<Button variant="secondary" size="sm" onClick={() => printPage(`/print/shift/${z.shift.id}`)}><Printer className="h-4 w-4" /> Print X-report</Button>}>
-              <div className="grid gap-6 p-4 md:grid-cols-2">
+              <div className="grid gap-6 p-4 @3xl:grid-cols-2 @5xl:grid-cols-1 @6xl:grid-cols-2">
                 <div className="space-y-1 text-sm">
-                  <Row l="Opened" v={`${z.shift.opened_at.slice(0, 16)} by ${z.shift.opened_by_name}`} />
+                  <Row l="Opened" v={z.shift.opened_at.slice(0, 16)} />
+                  <Row l="Opened by" v={z.shift.opened_by_name} />
                   <Row l="Opening cash" v={formatMoney(z.shift.opening_float)} />
                   <Row l="+ Cash sales (after refunds)" v={formatMoney(z.cashSales)} />
                   <Row l="+ Credit payments received (cash)" v={formatMoney(z.cashReceipts)} />
@@ -111,7 +112,7 @@ export function ShiftPage() {
           <Card title={<span className="flex items-center gap-2"><Lock className="h-4 w-4" /> Close shift (count the cash)</span>}>
             <div className="space-y-2 p-4">
               {denoms.map((d) => (
-                <div key={d} className="grid grid-cols-[90px_1fr_110px] items-center gap-2 text-sm">
+                <div key={d} className="grid grid-cols-[70px_minmax(0,1fr)_100px] items-center gap-2 text-sm">
                   <span className="font-medium tabular-nums">{formatMoney(d).replace('.00', '')}</span>
                   <NumberInput allowDecimal={false} className="py-1" value={counts[d] ?? 0} onChange={(n) => setCounts((c) => ({ ...c, [d]: Math.max(0, Math.floor(n)) }))} />
                   <span className="text-right tabular-nums text-slate-500">{formatMoney(d * (counts[d] ?? 0))}</span>
@@ -120,7 +121,7 @@ export function ShiftPage() {
               <div className="mt-3 space-y-1 border-t border-slate-200 pt-3 text-sm">
                 <Row l="Counted" v={formatMoney(counted)} bold />
                 <Row l="Expected" v={formatMoney(z.expectedCash)} />
-                <div className={cx('flex justify-between font-bold', counted - z.expectedCash < 0 ? 'text-rose-600' : 'text-emerald-600')}>
+                <div className={cx('flex justify-between gap-4 font-bold', counted - z.expectedCash < 0 ? 'text-rose-600' : 'text-emerald-600')}>
                   <span>{counted - z.expectedCash < 0 ? 'Short' : 'Over'}</span>
                   <span className="tabular-nums">{formatMoney(counted - z.expectedCash)}</span>
                 </div>
@@ -138,8 +139,7 @@ export function ShiftPage() {
 
       {atLeast(user, 'manager') && history.data && (
         <Card title="Shift history" className="mt-6">
-          <div className="max-h-96 overflow-y-auto">
-            <table className="tbl">
+          <div className="max-h-96 overflow-auto"><table className="tbl">
               <thead>
                 <tr>
                   <th>Counter</th>
@@ -182,9 +182,9 @@ export function ShiftPage() {
 
 function Row({ l, v, bold }: { l: string; v: string; bold?: boolean }) {
   return (
-    <div className={cx('flex justify-between', bold && 'border-t border-slate-200 pt-1 font-bold')}>
-      <span>{l}</span>
-      <span className="tabular-nums">{v}</span>
+    <div className={cx('flex items-baseline justify-between gap-4', bold && 'border-t border-slate-200 pt-1 font-bold')}>
+      <span className="min-w-0">{l}</span>
+      <span className="shrink-0 text-right tabular-nums">{v}</span>
     </div>
   );
 }
